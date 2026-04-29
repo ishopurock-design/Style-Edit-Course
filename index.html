@@ -1,59 +1,52 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rock Confidence Style Edit Course</title>
-    <style>
-        body {
-            background: linear-gradient(to right, purple, pink);
-            font-family: Arial, sans-serif;
+    <script>
+        // Auto-save functionality
+        function autoSave(content) {
+            localStorage.setItem('courseContent', JSON.stringify(content));
         }
-        .edit-mode {
-            background: rgba(255, 255, 255, 0.8);
-            padding: 10px;
-            border-radius: 5px;
+        function loadContent() {
+            const savedContent = localStorage.getItem('courseContent');
+            return savedContent ? JSON.parse(savedContent) : {};
         }
-        .toggle-button {
-            background-color: #6200ea;
-            color: white;
-            padding: 10px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-    </style>
+    </script>
 </head>
 <body>
-    <header>
-        <h1>Rock Confidence Style Edit Course</h1>
-        <button class="toggle-button" onclick="toggleEditMode()">Toggle Edit Mode</button>
-    </header>
-    <main>
-        <section>
-            <h2>Lessons</h2>
-            <div class="lesson edit-mode" contenteditable="true">Lesson 1 Content</div>
-            <div class="lesson edit-mode" contenteditable="true">Lesson 2 Content</div>
-            <div class="lesson edit-mode" contenteditable="true">Lesson 3 Content</div>
-            <div class="lesson edit-mode" contenteditable="true">Lesson 4 Content</div>
-            <div class="lesson edit-mode" contenteditable="true">Bonus 1 Content</div>
-            <div class="lesson edit-mode" contenteditable="true">Bonus 2 Content</div>
-            <div class="lesson edit-mode" contenteditable="true">Bonus 3 Content</div>
-        </section>
-        <footer>
-            <p>Styling tips for body types, affirmations, wear guides, and cheat sheets.</p>
-        </footer>
-    </main>
+    <h1>Rock Confidence Style Edit Course</h1>
+    <button id="editModeButton">Edit Mode</button>
+    <div id="lessons">
+        <!-- Add lessons here -->
+    </div>
     <script>
-        function toggleEditMode() {
-            document.querySelectorAll('.edit-mode').forEach(el => {
-                el.contentEditable = el.contentEditable === "true" ? "false" : "true";
-                el.classList.toggle('edit-mode');
+        // Load content from local storage
+        const loadedContent = loadContent();
+        const lessonsDiv = document.getElementById('lessons');
+
+        const lessons = [
+            { title: 'Lesson 1', content: 'Content for Lesson 1' },
+            { title: 'Lesson 2', content: 'Content for Lesson 2' },
+            /* ... more lessons ... */
+            { title: 'Lesson 19', content: 'Content for Lesson 19' }
+        ];
+
+        lessons.forEach(lesson => {
+            const lessonDiv = document.createElement('div');
+            lessonDiv.innerHTML = `<h2>${lesson.title}</h2><p>${lesson.content}</p>`;
+            lessonsDiv.appendChild(lessonDiv);
+            // Add auto-save functionality
+            lessonDiv.contentEditable = true;
+            lessonDiv.addEventListener('input', () => {
+                autoSave({ ...loadedContent, [lesson.title]: lessonDiv.innerText });
             });
-            saveEdits();
-        }
-        function saveEdits() {
-            // Auto-save functionality to localStorage
-            const lessons = Array.from(document.querySelectorAll('.lesson')).map(el => el.innerHTML);
-            localStorage.setItem('lessons', JSON.stringify(lessons));
-        }
+        });
+
+        document.getElementById('editModeButton').addEventListener('click', () => {
+            lessonsDiv.contentEditable = lessonsDiv.contentEditable === 'true' ? 'false' : 'true';
+        });
     </script>
 </body>
 </html>
