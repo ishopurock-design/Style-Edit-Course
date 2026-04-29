@@ -1,0 +1,59 @@
+<html>
+<head>
+    <title>Rock Confidence Style Edit Course</title>
+    <style>
+        body {
+            background: linear-gradient(to right, purple, pink);
+            font-family: Arial, sans-serif;
+        }
+        .edit-mode {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .toggle-button {
+            background-color: #6200ea;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Rock Confidence Style Edit Course</h1>
+        <button class="toggle-button" onclick="toggleEditMode()">Toggle Edit Mode</button>
+    </header>
+    <main>
+        <section>
+            <h2>Lessons</h2>
+            <div class="lesson edit-mode" contenteditable="true">Lesson 1 Content</div>
+            <div class="lesson edit-mode" contenteditable="true">Lesson 2 Content</div>
+            <div class="lesson edit-mode" contenteditable="true">Lesson 3 Content</div>
+            <div class="lesson edit-mode" contenteditable="true">Lesson 4 Content</div>
+            <div class="lesson edit-mode" contenteditable="true">Bonus 1 Content</div>
+            <div class="lesson edit-mode" contenteditable="true">Bonus 2 Content</div>
+            <div class="lesson edit-mode" contenteditable="true">Bonus 3 Content</div>
+        </section>
+        <footer>
+            <p>Styling tips for body types, affirmations, wear guides, and cheat sheets.</p>
+        </footer>
+    </main>
+    <script>
+        function toggleEditMode() {
+            document.querySelectorAll('.edit-mode').forEach(el => {
+                el.contentEditable = el.contentEditable === "true" ? "false" : "true";
+                el.classList.toggle('edit-mode');
+            });
+            saveEdits();
+        }
+        function saveEdits() {
+            // Auto-save functionality to localStorage
+            const lessons = Array.from(document.querySelectorAll('.lesson')).map(el => el.innerHTML);
+            localStorage.setItem('lessons', JSON.stringify(lessons));
+        }
+    </script>
+</body>
+</html>
